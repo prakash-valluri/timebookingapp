@@ -2,13 +2,12 @@
 "use client"
 import { useState } from "react";
 import styles from "./page.module.css";
+import { getDate, getTime } from "./utils";
+import {RenderTime} from "./comp/renderTime";
 
 export default function Home() {
-  const [date, setDate] = useState("");
-  //2018-07-21
-  const [time, setTime] = useState("");
-  //16:50
-  //04:50
+  const [date, setDate] = useState(getDate());
+  const [time, setTime] = useState(getTime());
 
   return (
     <div className={styles.page}>
@@ -18,26 +17,26 @@ export default function Home() {
             id="ap-date"
             type="date"
             name="trip-start"
-            value="2018-07-22"
-            // min="2018-01-01"
-            // max="2018-12-31"
+            value={date}
+            min={date}
             onChange={(e) => {
-              console.log(e.target.value)
+              setDate(e.target.value)
             }}
           />
           <input
             id="ap-time"
             type="time"
             name="appointment-time"
-            min="12:00"
-            max="18:00"
-            step="900"
+            step="300"
+            value={time}
             onChange={(e) => {
-              console.log(e.target.value)
+              setTime(e.target.value)
             }}
           />
         </form>
         <button>Confirm Appointment</button>
+        {/* ToDo : Split the rendering of time into a separate component. */}
+        <div style={{display:'flex'}}>Your booking is on <b style={{ margin: '0 0.25rem' }}>{date}</b> at <RenderTime time={time}/></div>
       </main>
     </div>
   );
